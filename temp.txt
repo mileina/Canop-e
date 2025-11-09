@@ -1,0 +1,344 @@
+import { useState } from 'react'
+
+import './style3.css'
+
+const heroImage = new URL('./assets/section 3/4.jpg', import.meta.url).href
+const serumImage = new URL('./assets/section 3/5.jpg', import.meta.url).href
+const productLifestyle = new URL('./assets/section 3/9.jpg', import.meta.url).href
+const ingredientImage = new URL('./assets/section 3/10.jpg', import.meta.url).href
+const portraitImage = new URL('./assets/section 3/7.jpg', import.meta.url).href
+
+const sliderDots = [0, 1, 2, 3]
+const rituals = [
+  { icon: 'fa-regular fa-heart', label: 'Cruelty free' },
+  { icon: 'fa-solid fa-seedling', label: 'Vegan friendly' },
+  { icon: 'fa-solid fa-flask', label: 'Modern formula' },
+  { icon: 'fa-regular fa-hand', label: 'Safe for all skin' },
+  { icon: 'fa-solid fa-earth-oceania', label: 'Made in Australia' },
+]
+
+const VISIBLE_PRODUCTS = 5
+
+const keyIngredients = [
+  {
+    title: 'C-Pept Trinemomal Moistizer Acid',
+    description: 'Eclaircit l’hyperpigmentation tout en apportant de la lumière.',
+  },
+  {
+    title: 'Hydroxyresveratrol Peptonic Acid',
+    description: 'Atténue les taches et homogénéise le teint jour après jour.',
+  },
+  {
+    title: 'Alpha-arbutin',
+    description: 'Agit sur les inflammations pour empêcher les marques persistantes.',
+  },
+  {
+    title: 'Green Tea Extract',
+    description: 'Protège de la pollution, calme les rougeurs et l’oxydation.',
+  },
+]
+
+const featuredProducts = [
+  {
+    id: 'toner',
+    title: 'Balance Toner',
+    price: '$34.00',
+    description: 'Niacinamide + algues pour apaiser et resserrer le grain.',
+    image: new URL('./assets/section 3/3.jpg', import.meta.url).href,
+  },
+  {
+    id: 'mask',
+    title: 'Even Tone Mask',
+    price: '$42.00',
+    description: 'Argiles douces et enzymes pour clarifier en 10 minutes.',
+    image: new URL('./assets/section 3/8.jpg', import.meta.url).href,
+  },
+  {
+    id: 'oil',
+    title: 'Radiant Oil',
+    price: '$58.00',
+    description: 'Huile sèche aux extraits botaniques pour glow instant.',
+    image: new URL('./assets/section 3/1.jfif', import.meta.url).href,
+  },
+  {
+    id: 'duo',
+    title: 'Glow Duo',
+    price: '$95.00',
+    description: 'Sérum + crème pour un rituel complet anti-taches.',
+    image: new URL('./assets/section 3/7.jpg', import.meta.url).href,
+  },
+  {
+    id: 'cleanser',
+    title: 'Velvet Cleanser',
+    price: '$28.00',
+    description: 'Gel doux à la poudre d’avoine pour purifier sans agresser.',
+    image: new URL('./assets/section 3/2.jfif', import.meta.url).href,
+  },
+  {
+    id: 'body-cream',
+    title: 'Body Soufflé',
+    price: '$48.00',
+    description: 'Crème fouettée enrichie en beurre de karité et pin maritime.',
+    image: new URL('./assets/section 3/10.jpg', import.meta.url).href,
+  },
+]
+
+const Accueil3Page = () => {
+  const [visibleStart, setVisibleStart] = useState(0)
+  const maxStart = Math.max(0, featuredProducts.length - VISIBLE_PRODUCTS)
+  const visibleProducts = featuredProducts.slice(visibleStart, visibleStart + VISIBLE_PRODUCTS)
+
+  const handleProductNavigate = (direction: 'left' | 'right') => {
+    setVisibleStart((current) => {
+      if (direction === 'left') {
+        return Math.max(0, current - 1)
+      }
+      return Math.min(maxStart, current + 1)
+    })
+  }
+
+  return (
+    <div className="phorus-page">
+      <header className="phorus-header">
+        <div className="phorus-topline">
+          <ul className="phorus-topline-list">
+            <li>Afterpay available</li>
+            <li>Launch special &mdash; subscribe for 10% off your first order</li>
+            <li>Free shipping on all orders</li>
+            <li>Atelier pickup</li>
+          </ul>
+        </div>
+        <div className="phorus-mainbar">
+          <div className="phorus-logo" aria-label="Phorus">
+            <span>phorus</span>
+          </div>
+          <nav className="phorus-main-nav" aria-label="Navigation principale">
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="phorus-nav-actions">
+            <button type="button" aria-label="Search">
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+            <button type="button" aria-label="Account">
+              <i className="fa-regular fa-circle-user" aria-hidden="true"></i>
+            </button>
+            <button type="button" aria-label="Cart">
+              <i className="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+              <span>2</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="phorus-main">
+        <section className="phorus-bottom-hero" aria-labelledby="bottom-hero-title">
+          <figure className="bottom-media">
+            <img src={heroImage} alt="Friends smiling while holding serum" loading="lazy" />
+          </figure>
+          <article className="bottom-copy">
+            <p className="eyebrow">For every tone</p>
+            <h2 id="bottom-hero-title">phorus</h2>
+            <p>
+              People just like us, seeking products that actually work. Treating skin conditions like
+              post-inflammatory hyperpigmentation is tough. Especially when ingredients are outdated, out of touch and
+              out of the question for people of all shades.
+            </p>
+            <a href="#discover" className="text-link is-underlined">
+              Discover Phorus
+            </a>
+          </article>
+          <div className="phorus-slider-dots" role="tablist" aria-label="Hero carousel navigation">
+            {sliderDots.map((dot) => (
+              <button
+                key={dot}
+                type="button"
+                className={`slider-dot ${dot === 0 ? 'is-active' : ''}`}
+                aria-label={`Afficher le visuel ${dot + 1}`}
+                aria-selected={dot === 0}
+                role="tab"
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="phorus-product-hero">
+          <article className="product-panel">
+            <div className="product-image">
+              <img src={serumImage} alt="Get Even Serum packaging" loading="lazy" />
+            </div>
+            <h3>Get Even Serum</h3>
+            <p className="product-price">$80.00</p>
+            <p className="product-text">Dark spot erasing serum, even skin tone, radiant confidence.</p>
+            <button type="button" className="button-outline is-underlined">
+              Add to cart
+            </button>
+          </article>
+          <figure className="product-media">
+            <img src={productLifestyle} alt="Customers smiling" loading="lazy" />
+          </figure>
+        </section>
+
+        <section className="phorus-rituals" aria-label="Ritual benefits">
+          {rituals.map((item) => (
+            <article key={item.label}>
+              <i className={item.icon} aria-hidden="true"></i>
+              <p>{item.label}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="phorus-product-shell" aria-label="Selection produits">
+          <button
+            type="button"
+            className="grid-arrow is-left"
+            aria-label="Fiche précédente"
+            onClick={() => handleProductNavigate('left')}
+            disabled={visibleStart === 0}
+          >
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div className="phorus-product-grid">
+            {visibleProducts.map((product) => (
+              <article key={product.id} className="phorus-product-card">
+                <div className="card-media">
+                  <img src={product.image} alt={product.title} loading="lazy" />
+                </div>
+                <div className="card-body">
+                  <p className="eyebrow">{product.price}</p>
+                  <h4>{product.title}</h4>
+                  <p>{product.description}</p>
+                  <button type="button" className="button-outline">
+                    Ajouter au panier
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="grid-arrow is-right"
+            aria-label="Fiche suivante"
+            onClick={() => handleProductNavigate('right')}
+            disabled={visibleStart === maxStart}
+          >
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </section>
+
+        <section className="phorus-ingredients" aria-labelledby="ingredients-title">
+          <figure className="ingredients-media">
+            <img src={ingredientImage} alt="Application du soin Get Even" loading="lazy" />
+          </figure>
+          <article className="ingredients-body">
+            <p className="eyebrow">Key ingredients</p>
+            <h3 id="ingredients-title">Get Even</h3>
+            <ul>
+              {keyIngredients.map((ingredient) => (
+                <li key={ingredient.title}>
+                  <strong>{ingredient.title}</strong>
+                  <p>{ingredient.description}</p>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className="button-outline is-underlined">
+              Learn more
+            </button>
+          </article>
+        </section>
+
+        <section className="phorus-portrait">
+          <img src={portraitImage} alt="Portrait holding Phorus product" loading="lazy" />
+          <span className="portrait-wordmark">phorus</span>
+        </section>
+
+        <section className="phorus-testimonials" aria-labelledby="testimonials-title">
+          <div className="testimonials-header">
+            <div>
+              <p className="eyebrow">What our customers say</p>
+              <h3 id="testimonials-title">Discover authentic transformations</h3>
+            </div>
+            <button type="button" className="button-outline is-underlined">
+              Write a review
+            </button>
+          </div>
+          <div className="testimonials-grid">
+            {customerVoices.map((voice) => (
+              <article key={voice.title} className="testimonial-card">
+                <h4>{voice.title}</h4>
+                <p>{voice.content}</p>
+                <span>{voice.author}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="phorus-testimonials" aria-labelledby="testimonials-title">
+          <div className="testimonials-header">
+            <div>
+              <p className="eyebrow">What our customers say</p>
+              <h3 id="testimonials-title">Discover authentic transformations</h3>
+            </div>
+            <button type="button" className="button-outline is-underlined">
+              Write a review
+            </button>
+          </div>
+          <div className="testimonials-grid">
+            {customerVoices.map((voice) => (
+              <article key={voice.title} className="testimonial-card">
+                <h4>{voice.title}</h4>
+                <p>{voice.content}</p>
+                <span>{voice.author}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+      </main>
+    </div>
+  )
+}
+
+export default Accueil3Page
+
+const customerVoices = [
+  {
+    title: 'Pleasantly Surprised',
+    content:
+      'Je ne pensais pas que le rituel Phorus apporterait autant de glow. Mes taches se sont estompées et ma peau est plus rebondie.',
+    author: 'Elise D.',
+  },
+  {
+    title: 'Fading And Even Tone Serum',
+    content:
+      'Résultats visibles en quelques semaines. Les ridules s’affinent et le teint reste uniforme, même les jours sans maquillage.',
+    author: 'Anastasia R.',
+  },
+  {
+    title: 'Good',
+    content:
+      'Je vois nettement la différence entre l’avant/après. C’est devenu un indispensable de ma routine matin et soir.',
+    author: 'Prune T.',
+  },
+]
+const customerVoices = [
+  {
+    title: 'Pleasantly Surprised',
+    content:
+      'Je ne pensais pas que le rituel Phorus apporterait autant de glow. Mes taches se sont estompées et ma peau est plus rebondie.',
+    author: 'Elise D.',
+  },
+  {
+    title: 'Fading And Even Tone Serum',
+    content:
+      'Résultats visibles en quelques semaines. Les ridules s’affinent et le teint reste uniforme, même les jours sans maquillage.',
+    author: 'Anastasia R.',
+  },
+  {
+    title: 'Good',
+    content:
+      'Je vois nettement la différence entre l’avant/après. C’est devenu un indispensable de ma routine matin et soir.',
+    author: 'Prune T.',
+  },
+]

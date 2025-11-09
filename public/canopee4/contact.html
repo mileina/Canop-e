@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Canopée Bougie | Commandes personnalisées</title>
+    <meta name="description" content="Contactez Canopée Bougie pour vos commandes personnalisées, questions ou collaborations. Nous créons des bougies sur mesure pour vos événements.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --sage-green: #9CAF88;
+            --warm-beige: #F5F1EB;
+            --cream: #FEFCF8;
+            --charcoal: #2C2C2C;
+            --gold: #D4AF37;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage-green), #7A9B6B);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(156, 175, 136, 0.4);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .form-input:focus {
+            border-color: var(--sage-green);
+            box-shadow: 0 0 0 3px rgba(156, 175, 136, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        
+        .contact-card {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        
+        .contact-card.visible {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.8s ease;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10B981, #059669);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .success-message.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Success Message -->
+    <div id="success-message" class="success-message fixed top-0 left-0 right-0 text-white p-4 text-center z-50">
+        <i class="fas fa-check-circle mr-2"></i>
+        Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-semibold text-sage-green">Canopée Bougie</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Accueil</a>
+                        <a href="boutique.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Boutique</a>
+                        <a href="a-propos.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">À propos</a>
+                        <a href="contact.html" class="text-sage-green font-medium">Contact</a>
+                        <a href="boutique.html" class="btn-primary px-4 py-2 rounded-full text-sm font-medium">Acheter</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-charcoal hover:text-sage-green">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-warm-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-charcoal mb-6">
+                    Contactez-nous
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Une question ? Un projet personnalisé ? Nous serions ravis d'échanger avec vous
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-6">
+                            <i class="fas fa-envelope text-sage-green mr-3"></i>
+                            Envoyez-nous un message
+                        </h3>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-charcoal mb-2">Prénom *</label>
+                                    <input type="text" id="firstName" name="firstName" required 
+                                           class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-charcoal mb-2">Nom *</label>
+                                    <input type="text" id="lastName" name="lastName" required 
+                                           class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-charcoal mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-charcoal mb-2">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" 
+                                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-charcoal mb-2">Sujet *</label>
+                                <select id="subject" name="subject" required 
+                                        class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="question">Question générale</option>
+                                    <option value="order">Commande personnalisée</option>
+                                    <option value="collaboration">Collaboration</option>
+                                    <option value="wholesale">Vente en gros</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-charcoal mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          placeholder="Décrivez votre demande, votre projet ou votre question..."
+                                          class="form-input w-full px-4 py-3 rounded-lg focus:outline-none resize-none"></textarea>
+                            </div>
+                            
+                            <!-- Custom Order Fields -->
+                            <div id="custom-order-fields" class="space-y-4 hidden">
+                                <h4 class="font-semibold text-charcoal border-t pt-4">Informations pour commande personnalisée</h4>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="eventType" class="block text-sm font-medium text-charcoal mb-2">Type d'événement</label>
+                                        <select id="eventType" name="eventType" 
+                                                class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                            <option value="">Sélectionnez un type</option>
+                                            <option value="wedding">Mariage</option>
+                                            <option value="birthday">Anniversaire</option>
+                                            <option value="corporate">Événement d'entreprise</option>
+                                            <option value="baptism">Baptême</option>
+                                            <option value="other">Autre</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="quantity" class="block text-sm font-medium text-charcoal mb-2">Quantité estimée</label>
+                                        <input type="number" id="quantity" name="quantity" min="1" 
+                                               class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="eventDate" class="block text-sm font-medium text-charcoal mb-2">Date de l'événement</label>
+                                    <input type="date" id="eventDate" name="eventDate" 
+                                           class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                </div>
+                                
+                                <div>
+                                    <label for="preferences" class="block text-sm font-medium text-charcoal mb-2">Préférences (parfums, couleurs, tailles)</label>
+                                    <textarea id="preferences" name="preferences" rows="3" 
+                                              placeholder="Décrivez vos préférences pour les parfums, couleurs, tailles de bougies..."
+                                              class="form-input w-full px-4 py-3 rounded-lg focus:outline-none resize-none"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <input type="checkbox" id="privacy" name="privacy" required 
+                                       class="mt-1 mr-3 h-4 w-4 text-sage-green focus:ring-sage-green border-gray-300 rounded">
+                                <label for="privacy" class="text-sm text-gray-600">
+                                    J'accepte que mes informations soient utilisées pour traiter ma demande, 
+                                    conformément à la <a href="politique-confidentialite.html" class="text-sage-green hover:underline">politique de confidentialité</a> *
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-primary py-4 rounded-lg text-lg font-semibold">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Contact Details -->
+                    <div class="contact-card bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-6">
+                            <i class="fas fa-address-book text-sage-green mr-3"></i>
+                            Nos coordonnées
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sage-green/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-sage-green"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-1">Email</h4>
+                                    <p class="text-gray-600">contact@canopee-bougie.fr</p>
+                                    <p class="text-sm text-gray-500">Nous répondons sous 24h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sage-green/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone text-sage-green"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-1">Téléphone</h4>
+                                    <p class="text-gray-600">+33 6 12 34 56 78</p>
+                                    <p class="text-sm text-gray-500">Lun-Ven 9h-18h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sage-green/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-sage-green"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal mb-1">Atelier</h4>
+                                    <p class="text-gray-600">Luberon, Provence</p>
+                                    <p class="text-sm text-gray-500">Sur rendez-vous uniquement</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="contact-card bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-6">
+                            <i class="fas fa-share-alt text-sage-green mr-3"></i>
+                            Suivez-nous
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <a href="#" class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Instagram</h4>
+                                    <p class="text-sm text-gray-600">@canopee_bougie</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fab fa-facebook text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Facebook</h4>
+                                    <p class="text-sm text-gray-600">Canopée Bougie</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fab fa-pinterest text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-charcoal">Pinterest</h4>
+                                    <p class="text-sm text-gray-600">Canopée Bougie</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Opening Hours -->
+                    <div class="contact-card bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="font-display text-2xl font-semibold text-charcoal mb-6">
+                            <i class="fas fa-clock text-sage-green mr-3"></i>
+                            Horaires
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-charcoal">Lundi - Vendredi</span>
+                                <span class="text-gray-600">9h - 18h</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-charcoal">Samedi</span>
+                                <span class="text-gray-600">10h - 16h</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-charcoal">Dimanche</span>
+                                <span class="text-gray-600">Fermé</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-sage-green/10 rounded-lg">
+                            <p class="text-sm text-sage-green font-medium">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Réponse aux messages sous 24h ouvrées
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-warm-beige">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h3 class="font-display text-3xl md:text-4xl font-bold text-charcoal mb-6">
+                    Questions fréquentes
+                </h3>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Trouvez rapidement les réponses aux questions les plus courantes
+                </p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-charcoal">Comment passer une commande personnalisée ?</span>
+                        <i class="fas fa-chevron-down text-sage-green transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Remplissez notre formulaire de contact en sélectionnant "Commande personnalisée". 
+                            Décrivez votre projet (événement, quantité, préférences) et nous vous proposerons 
+                            un devis adapté sous 48h.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-charcoal">Quels sont les délais de livraison ?</span>
+                        <i class="fas fa-chevron-down text-sage-green transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Pour les commandes standards : 3-5 jours ouvrables. 
+                            Pour les commandes personnalisées : 2-3 semaines selon la complexité. 
+                            Livraison gratuite en France métropolitaine dès 50€ d'achat.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-charcoal">Puis-je visiter votre atelier ?</span>
+                        <i class="fas fa-chevron-down text-sage-green transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Oui, notre atelier dans le Luberon reçoit sur rendez-vous. 
+                            C'est l'occasion idéale de découvrir notre processus de fabrication 
+                            et de discuter de vos projets personnalisés.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h4 class="font-display text-2xl font-semibold mb-4">Canopée Bougie</h4>
+                <p class="text-gray-400 mb-6">Bougies artisanales françaises en cire végétale</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-pinterest text-xl"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Canopée Bougie. Tous droits réservés. | 
+                        <a href="mentions-legales.html" class="hover:text-white transition-colors">Mentions légales</a> | 
+                        <a href="cgv.html" class="hover:text-white transition-colors">CGV</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Show/hide custom order fields
+        document.getElementById('subject').addEventListener('change', function() {
+            const customOrderFields = document.getElementById('custom-order-fields');
+            if (this.value === 'order') {
+                customOrderFields.classList.remove('hidden');
+            } else {
+                customOrderFields.classList.add('hidden');
+            }
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('success-message');
+            successMessage.classList.add('show');
+            
+            // Reset form
+            this.reset();
+            document.getElementById('custom-order-fields').classList.add('hidden');
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // FAQ toggle
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .contact-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

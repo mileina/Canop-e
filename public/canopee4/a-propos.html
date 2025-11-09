@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Canopée Bougie | Notre histoire familiale</title>
+    <meta name="description" content="Découvrez l'histoire de Canopée Bougie, une marque familiale de bougies artisanales françaises en cire végétale. Notre passion transmise de génération en génération.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --sage-green: #9CAF88;
+            --warm-beige: #F5F1EB;
+            --cream: #FEFCF8;
+            --charcoal: #2C2C2C;
+            --gold: #D4AF37;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage-green), #7A9B6B);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(156, 175, 136, 0.4);
+        }
+        
+        .parallax-bg {
+            background-image: url('resources/atelier-process.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+        
+        .process-step {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .process-step.visible {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-semibold text-sage-green">Canopée Bougie</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Accueil</a>
+                        <a href="boutique.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Boutique</a>
+                        <a href="a-propos.html" class="text-sage-green font-medium">À propos</a>
+                        <a href="contact.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Contact</a>
+                        <a href="boutique.html" class="btn-primary px-4 py-2 rounded-full text-sm font-medium">Acheter</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-charcoal hover:text-sage-green">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="parallax-bg min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h2 class="font-display text-5xl md:text-7xl font-bold mb-6 fade-in">
+                Notre Histoire
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 leading-relaxed fade-in">
+                Une passion familiale transmise de mère en fille, <br>
+                alliant tradition artisanale et élégance française
+            </p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-20 bg-warm-beige">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
+                    Deux générations, une même passion
+                </h3>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    L'histoire de Canopée Bougie commence dans un petit atelier du Luberon, où grand-mère Sylvie 
+                    allumait ses premières bougies parfumées pour parfumer sa maison familiale.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="fade-in">
+                    <img src="resources/atelier-process.jpg" alt="Atelier Canopée Bougie" class="rounded-2xl shadow-lg w-full h-96 object-cover">
+                </div>
+                <div class="fade-in">
+                    <h4 class="font-display text-2xl font-semibold text-charcoal mb-6">
+                        L'esprit de famille
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        C'est dans cet atelier baigné de lumière dorée que ma mère, Marie, a appris l'art délicat 
+                        de la fabrication de bougies. Chaque geste, chaque mélange de cire et d'essences naturelles 
+                        devenait un moment de partage, une transmission de savoir-faire et d'amour.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Aujourd'hui, c'est avec la même passion que je perpétue cette tradition familiale. 
+                        Chaque bougie Canopée est façonnée avec le même soin, la même attention aux détails 
+                        qui faisaient la renommée de grand-mère Sylvie.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
+                    Notre parcours
+                </h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Des premières expériences aux créations actuelles, voici notre histoire
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-sage-green/20"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h4 class="font-display text-xl font-semibold text-charcoal mb-2">1985</h4>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Sylvie crée ses premières bougies dans son atelier du Luberon, 
+                                    utilisant des ingrédients locaux et des méthodes traditionnelles.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-sage-green rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-sage-green rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h4 class="font-display text-xl font-semibold text-charcoal mb-2">2005</h4>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Marie reprend le flambeau et modernise l'atelier tout en conservant 
+                                    l'esprit artisanal et les techniques ancestrales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h4 class="font-display text-xl font-semibold text-charcoal mb-2">2020</h4>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Naissance officielle de Canopée Bougie, marque familiale dédiée 
+                                    à la création de bougies artisanales en cire végétale.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-sage-green rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-sage-green rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h4 class="font-display text-xl font-semibold text-charcoal mb-2">Aujourd'hui</h4>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Deux générations travaillent main dans la main pour créer des bougies 
+                                    uniques alliant tradition et modernité.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 bg-warm-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
+                    Notre savoir-faire
+                </h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Chaque étape de notre processus de fabrication est pensée pour garantir la qualité 
+                    et l'authenticité de nos créations
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="process-step text-center">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-seedling text-sage-green text-2xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold text-charcoal mb-4">Sélection des ingrédients</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nous choisissons avec soin notre cire végétale, nos essences naturelles 
+                        et nos mèches en coton pour garantir une combustion parfaite.
+                    </p>
+                </div>
+                
+                <div class="process-step text-center" style="animation-delay: 0.1s;">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-fire text-sage-green text-2xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold text-charcoal mb-4">Préparation de la cire</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        La cire est chauffée doucement à la température idéale pour préserver 
+                        toutes ses propriétés naturelles et garantir une qualité optimale.
+                    </p>
+                </div>
+                
+                <div class="process-step text-center" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mortar-pestle text-sage-green text-2xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold text-charcoal mb-4">Parfumage artisanal</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nous incorporons délicatement nos mélanges d'essences naturelles, 
+                        créant des accords uniques et équilibrés.
+                    </p>
+                </div>
+                
+                <div class="process-step text-center" style="animation-delay: 0.3s;">
+                    <div class="w-20 h-20 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-hands text-sage-green text-2xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold text-charcoal mb-4">Moulage soigné</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Chaque bougie est coulée à la main avec précision, en veillant à la 
+                        position parfaite de la mèche pour une combustion uniforme.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6">
+                    Nos engagements
+                </h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Des valeurs profondément ancrées qui guident chacune de nos créations
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-sage-green text-3xl"></i>
+                    </div>
+                    <h4 class="font-display text-2xl font-semibold text-charcoal mb-4">Authenticité</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Chaque bougie porte l'empreinte de notre histoire familiale, avec la même 
+                        passion et le même souci du détail qui nous caractérise depuis trois générations.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-in" style="animation-delay: 0.2s;">
+                    <div class="w-24 h-24 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-leaf text-sage-green text-3xl"></i>
+                    </div>
+                    <h4 class="font-display text-2xl font-semibold text-charcoal mb-4">Responsabilité</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nous nous engageons à utiliser des ingrédients naturels, des emballages 
+                        recyclables et des processus de fabrication respectueux de l'environnement.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-in" style="animation-delay: 0.4s;">
+                    <div class="w-24 h-24 bg-sage-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-gem text-sage-green text-3xl"></i>
+                    </div>
+                    <h4 class="font-display text-2xl font-semibold text-charcoal mb-4">Excellence</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        La qualité est au cœur de nos préoccupations. Chaque bougie est testée 
+                        et validée pour garantir une expérience olfactive exceptionnelle.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-sage-green text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h3 class="font-display text-4xl md:text-5xl font-bold mb-6 fade-in">
+                Découvrez nos créations
+            </h3>
+            <p class="text-xl mb-8 leading-relaxed fade-in">
+                Chaque bougie raconte une histoire, celle d'une passion familiale transmise avec amour
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <a href="boutique.html" class="bg-white text-sage-green px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all inline-flex items-center justify-center">
+                    <i class="fas fa-shopping-bag mr-2"></i>
+                    Voir la boutique
+                </a>
+                <a href="contact.html" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-sage-green transition-all inline-flex items-center justify-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Nous rencontrer
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h4 class="font-display text-2xl font-semibold mb-4">Canopée Bougie</h4>
+                <p class="text-gray-400 mb-6">Bougies artisanales françaises en cire végétale</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-pinterest text-xl"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Canopée Bougie. Tous droits réservés. | 
+                        <a href="mentions-legales.html" class="hover:text-white transition-colors">Mentions légales</a> | 
+                        <a href="cgv.html" class="hover:text-white transition-colors">CGV</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .timeline-item, .process-step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animation des éléments au chargement
+        anime({
+            targets: '.fade-in',
+            opacity: [0, 1],
+            translateY: [30, 0],
+            delay: anime.stagger(200),
+            duration: 800,
+            easing: 'easeOutQuart'
+        });
+    </script>
+</body>
+</html>

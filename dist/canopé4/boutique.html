@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Canopée Bougie | Bougies artisanales françaises</title>
+    <meta name="description" content="Découvrez notre collection complète de bougies artisanales françaises. Filtrez par parfum, taille et collection pour trouver votre bougie parfaite.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --sage-green: #9CAF88;
+            --warm-beige: #F5F1EB;
+            --cream: #FEFCF8;
+            --charcoal: #2C2C2C;
+            --gold: #D4AF37;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage-green), #7A9B6B);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(156, 175, 136, 0.4);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--sage-green);
+            color: white;
+        }
+        
+        .product-card {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-semibold text-sage-green">Canopée Bougie</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Accueil</a>
+                        <a href="boutique.html" class="text-sage-green font-medium">Boutique</a>
+                        <a href="a-propos.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">À propos</a>
+                        <a href="contact.html" class="text-charcoal hover:text-sage-green transition-colors font-medium">Contact</a>
+                        <a href="boutique.html" class="btn-primary px-4 py-2 rounded-full text-sm font-medium">Acheter</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-charcoal hover:text-sage-green">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-warm-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-charcoal mb-6">
+                    Notre Boutique
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Découvrez toutes nos créations artisanales, fabriquées avec amour dans notre atelier familial
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="filter-btn active px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="all">
+                    Tous les produits
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="classique">
+                    Collection Classique
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="botanique">
+                    Collection Botanique
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="luxe">
+                    Collection Luxe
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="petit">
+                    Petit format
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="moyen">
+                    Moyen format
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border border-sage-green text-sage-green font-medium" data-filter="grand">
+                    Grand format
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                
+                <!-- Product 1 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="classique" data-size="moyen" data-price="28">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-lavande.jpg" alt="Bougie Lavande" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Classique</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Lavande de Provence</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            L'essence pure de la lavande française dans une cire végétale naturelle. Durée : 35h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">28€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('lavande-provence', 'Lavande de Provence', 28)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="botanique" data-size="moyen" data-price="35">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-botanique.jpg" alt="Bougie Botanique Rose" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Botanique</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Rose Garden</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            Bougie ornée de pétales de roses séchées, parfum délicat et floral. Durée : 40h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">35€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('rose-garden', 'Rose Garden', 35)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="luxe" data-size="grand" data-price="52">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-pilliers.jpg" alt="Bougie Piliers Luxe" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Luxe</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Trio Prestige</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            Ensemble de trois bougies piliers en cire végétale pure, parfum boisé. Durée : 60h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">52€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('trio-prestige', 'Trio Prestige', 52)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="classique" data-size="petit" data-price="22">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-lavande.jpg" alt="Bougie Cèdre" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Classique</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="far fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Bois de Cèdre</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            Parfum boisé et chaleureux, parfait pour créer une ambiance cozy. Durée : 25h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">22€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('bois-cedre', 'Bois de Cèdre', 22)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="botanique" data-size="grand" data-price="48">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-botanique.jpg" alt="Bougie Herbes" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Botanique</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Jardin d'Herbes</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            Mélange aromatique de thym, romarin et sauge avec herbes séchées. Durée : 45h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">48€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('jardin-herbes', 'Jardin d\'Herbes', 48)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg fade-in" data-collection="luxe" data-size="moyen" data-price="45">
+                    <div class="h-64 bg-gradient-to-br from-sage-green/20 to-gold/10 flex items-center justify-center">
+                        <img src="resources/produit-pilliers.jpg" alt="Bougie Ambre" class="w-48 h-48 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-green bg-sage-green/10 px-3 py-1 rounded-full">Collection Luxe</span>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="fas fa-star text-sm"></i>
+                                <i class="far fa-star text-sm"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-charcoal mb-2">Ambre Royal</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            Bougie luxe au parfum raffiné d'ambre et de vanille. Durée : 50h
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-charcoal">45€</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm font-medium" onclick="addToCart('ambre-royal', 'Ambre Royal', 45)">
+                                <i class="fas fa-shopping-cart mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl font-semibold">Votre Panier</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-charcoal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <p class="text-gray-500 text-center">Votre panier est vide</p>
+        </div>
+        <div class="border-t p-6">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-semibold">Total:</span>
+                <span id="cart-total" class="font-bold text-xl text-sage-green">0€</span>
+            </div>
+            <button class="w-full btn-primary py-3 rounded-full font-semibold" onclick="checkout()">
+                <i class="fas fa-credit-card mr-2"></i>Commander
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 opacity-0 invisible transition-all duration-300 z-40" onclick="closeCart()"></div>
+
+    <!-- Cart Button -->
+    <button id="cart-button" class="fixed bottom-6 right-6 btn-primary w-16 h-16 rounded-full shadow-lg z-30 flex items-center justify-center" onclick="openCart()">
+        <i class="fas fa-shopping-cart text-xl"></i>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold">0</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h4 class="font-display text-2xl font-semibold mb-4">Canopée Bougie</h4>
+                <p class="text-gray-400 mb-6">Bougies artisanales françaises en cire végétale</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-pinterest text-xl"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Canopée Bougie. Tous droits réservés. | 
+                        <a href="mentions-legales.html" class="hover:text-white transition-colors">Mentions légales</a> | 
+                        <a href="cgv.html" class="hover:text-white transition-colors">CGV</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Ajouté!';
+            button.style.background = '#10B981';
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = '';
+            }, 1500);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = totalPrice + '€';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Votre panier est vide</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between mb-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-sm">${item.name}</h4>
+                            <p class="text-gray-600 text-xs">${item.price}€ × ${item.quantity}</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 ml-4">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart-sidebar').style.transform = 'translateX(0)';
+            document.getElementById('cart-overlay').classList.remove('opacity-0', 'invisible');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-sidebar').style.transform = 'translateX(100%)';
+            document.getElementById('cart-overlay').classList.add('opacity-0', 'invisible');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+            alert('Redirection vers le paiement sécurisé... (Démo)');
+        }
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.dataset.filter;
+                
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.collection === filter || card.dataset.size === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Check URL parameters for filtering
+        const urlParams = new URLSearchParams(window.location.search);
+        const collection = urlParams.get('collection');
+        if (collection) {
+            const filterButton = document.querySelector(`[data-filter="${collection}"]`);
+            if (filterButton) {
+                filterButton.click();
+            }
+        }
+    </script>
+</body>
+</html>
